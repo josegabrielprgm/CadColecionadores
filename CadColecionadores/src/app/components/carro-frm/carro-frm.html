@@ -1,0 +1,43 @@
+<div class="backdrop">
+    <div class="modal-box">
+        <button class="btnFechar" (click)="fecharModal()">&times;</button>
+
+        @if (modo === 'novo'){
+        <h2>Cadastrar Carro</h2>
+        }@else{
+        <h2>Gerenciar Carro</h2>
+        }
+        <div class="divcontroles">
+
+            <div>
+                <form [formGroup]="carroFrm">
+                    <input type="text" placeholder="Digite seu CPF..." [readOnly]="modo === 'editar'"
+                        formControlName="cpf" pInputMask="999.999.999-99">
+
+                    <input type="text" placeholder="Digite o apelido do veiculo..." [readOnly]="controle"
+                        formControlName="apelido">
+
+                    <input type="number" placeholder="Digite o ano de fabricação do veiculos..." [readOnly]="controle"
+                        formControlName="anoFab">
+
+                    <input type="tel" placeholder="Digite a placa do veiculo..." [readOnly]="controle"
+                        formControlName="placa" (input)="mascaraPlaca($event)" maxlength="8">
+                </form>
+            </div>
+
+            <div class="divBtns">
+                <button [disabled]="!controle" (click)="novo()">Novo</button>
+                <button id="btnAlterar" [disabled]="!controle" (click)="alterar()">Alterar</button>
+                <button [disabled]="controle" (click)="salvar()">Salvar</button>
+                <button id="btnCancelar" [disabled]="controle" (click)="cancelar()">Cancelar</button>
+                <button id="btnExcluir" [disabled]="!controle" (click)="excluir()">excluir</button>
+            </div>
+        </div>
+
+        @if (error) {
+        <app-dialog-error-carro (fechar)="fecharError()" [erro]="erro"></app-dialog-error-carro>
+        }
+
+
+    </div>
+</div>

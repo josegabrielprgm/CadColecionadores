@@ -1,0 +1,79 @@
+.divP {
+    display: flex;
+    justify-content: center;
+    padding-top: 30px;
+    border: 1px solid white;
+    height: 200px;
+}
+
+button {
+    margin-top: 60px;
+    cursor: pointer;
+    width: 200px;
+    height: 40px;
+    border-radius: 10px;
+    background-color: black;
+}
+
+button:hover {
+    background-color: slategray;
+}
+
+.input {
+    background-color: rgb(29, 29, 29);
+    font-size: 90%;
+    border-color: white;
+    border-radius: 10px;
+    height: 40px;
+    width: 400px;
+    margin-bottom: 20px;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+    cursor: pointer;
+}
+
+.btnHome {
+    position: absolute;
+    left: 20px;
+}
+
+.btnPesquisa {
+    margin-top: 110px;
+    position: absolute;
+    right: 20px;
+}
+
+.divPesquisa {
+    margin-top: -30px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+tr:hover {
+    background-color: slategray;
+    cursor: pointer;
+}
+
+input:focus {
+    background-color: black;
+}
+
+.btnAdicionar {
+    position: absolute;
+    right: 20px;
+}
+
+.btnCarros {
+    margin-top: 110px;
+    position: absolute;
+    left: 20px;
+
+}
+
+.registros {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+}

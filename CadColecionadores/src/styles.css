@@ -1,0 +1,45 @@
+/* You can add global styles to this file, and also import other style files */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-group(root) {
+    animation-duration: 1s;
+}
+
+::view-transition-old(root) {
+    animation: sair-esquerda 1s ease-in-out;
+}
+
+::view-transition-new(root) {
+    animation: entrar-direita 1s ease-in-out;
+}
+
+@keyframes sair-esquerda {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes entrar-direita {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+button {
+    cursor: pointer;
+    width: 220px;
+    height: 40px;
+    border-radius: 10px;
+    background-color: black;
+    margin-bottom: 10px;
+}

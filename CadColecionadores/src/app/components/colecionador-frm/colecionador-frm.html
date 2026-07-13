@@ -1,0 +1,41 @@
+<div class="backdrop">
+    <div class="modal-box">
+        <button class="btnFechar" (click)="fecharModal()">&times;</button>
+
+        @if (modo === 'novo'){
+        <h2>Cadastrar Colecionador</h2>
+        }@else{
+        <h2>Gerenciar Colecionador</h2>
+        }
+        <div class="divcontroles">
+
+            <div>
+                <form [formGroup]="colecionadorFrm">
+                    <input type="text" placeholder="Digite seu CPF..." [readOnly]="modo ==='editar'"
+                        formControlName="cpf" pInputMask="999.999.999-99">
+
+                    <input type="text" placeholder="Digite seu Nome..." [readOnly]="controle" formControlName="nome">
+
+                    <input type="number" placeholder="Digite sua Idade..." [readOnly]="controle"
+                        formControlName="idade">
+
+                    <input type="tel" placeholder="Digite seu Telefone..." [readOnly]="controle"
+                        formControlName="telefone" pInputMask="(99)99999-9999">
+                </form>
+            </div>
+
+            <div class="divBtns">
+                <button [disabled]="!controle" (click)="novo()">Novo</button>
+                <button id="btnAlterar" [disabled]="!controle" (click)="alterar()">Alterar</button>
+                <button [disabled]="controle" (click)="salvar()">Salvar</button>
+                <button id="btnCancelar" [disabled]="controle" (click)="cancelar()">Cancelar</button>
+                <button id="btnExcluir" [disabled]="!controle" (click)="exclui()">excluir</button>
+            </div>
+        </div>
+
+        @if (error) {
+          <app-dialog-error (fechar)="fecharError()" [erro]="erro"></app-dialog-error>
+        }
+
+    </div>
+</div>

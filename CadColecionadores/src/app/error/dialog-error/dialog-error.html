@@ -1,0 +1,12 @@
+<div class="backdrop">
+    <div class="modal-box">
+
+        @if (erro === 'cadastrado') {
+        <h2>Colecionador já cadastrado!</h2>
+        }@else {
+        <h2>Colecionador inválido!</h2>
+        }
+        <button (click)="fecharError()">OK</button>
+
+    </div>
+</div>

@@ -1,0 +1,40 @@
+<div class="divP">
+    <button (click)="goToHome()" class="btnHome">Home</button>
+    <button (click)="goToCarros()" class="btnCarros">Carros</button>
+    <div class="divPesquisa">
+        <h2>Colecionadores</h2>
+        <input class="input" type="search" placeholder="pesquise pelo CPF..." pInputMask="999.999.999-99"
+            [(ngModel)]="cpf">
+        <input class="input" type="search" placeholder="Pesquise pelo nome..." [(ngModel)]="nome">
+    </div>
+    <button class="btnAdicionar" (click)="novoModal()">Adicionar</button>
+    <button (click)="pesquisar()" class="btnPesquisa">Pesquisar</button>
+</div>
+
+<p-table [value]="colecionadores">
+    <ng-template #header>
+        <tr>
+            <th>CPF</th>
+            <th>Nome</th>
+            <th>Idade</th>
+            <th>Telefone</th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-colecionador>
+        <tr class="linha" (dblclick)="editarModal(colecionador)">
+            <td>{{ formatarCpf(colecionador.cpf) }}</td>
+            <td>{{colecionador.nome}}</td>
+            <td>{{colecionador.idade}}</td>
+            <td>{{ formatarTelefone(colecionador.telefone) }}</td>
+        </tr>
+    </ng-template>
+</p-table>
+<p class="registros">Registros encontrados: {{colecionadores.length}}</p>
+@if (modal) {
+<app-colecionador-frm (close)="fecharModal()" [modo]="modoModal" [colecionador]="colecionadorSelecionado"
+    (salvou)="carregarLista()"></app-colecionador-frm>
+}
+
+@if(error){
+<app-dialog-error-lst (fechar)="okError()"></app-dialog-error-lst>
+}

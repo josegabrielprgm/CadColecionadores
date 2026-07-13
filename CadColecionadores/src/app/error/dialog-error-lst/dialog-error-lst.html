@@ -1,0 +1,12 @@
+<div class="backdrop">
+    <div class="modal-box">
+
+        @if (erroLst === 'notFound') {
+        <h2>Colecionador não encontrado!</h2>
+        }@else {
+        <h2>Tente novamente!</h2>
+        }
+        <button (click)="fecharError()">OK</button>
+
+    </div>
+</div>

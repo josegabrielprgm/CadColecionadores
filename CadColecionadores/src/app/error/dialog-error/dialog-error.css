@@ -1,0 +1,38 @@
+.backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+
+    background: rgba(0, 0, 0, 0.5);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.modal-box {
+    background: #313131;
+    padding: 10px;
+    border-radius: 10px;
+    width: 400px;
+}
+
+h2{
+    text-align: center;
+    color: white;
+}
+
+button{
+    width: 150px;
+    display: block;
+    margin: 0 auto;
+    margin-top: 20px;
+}
+
+button:hover{
+    background-color: #313131;
+}

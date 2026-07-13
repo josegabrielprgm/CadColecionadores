@@ -1,0 +1,43 @@
+<div class="divP">
+    <button (click)="goToHome()" class="btnHome">Home</button>
+    <button (click)="goToColecionadores()" class="btnColecionadores">Colecionadores</button>
+    <div class="divPesquisa">
+        <h2>Carros</h2>
+        <input class="input" type="search" placeholder="pesquise pelo CPF..." pInputMask="999.999.999-99"
+            [(ngModel)]="cpf">
+        <input class="input" type="search" placeholder="Pesquise pela placa..." (input)="mascaraPlaca($event)"
+            maxlength="7" [(ngModel)]="placa">
+    </div>
+    <button class="btnAdicionar" (click)="novoModal()">Adicionar</button>
+    <button (click)="pesquisar()" class="btnPesquisa">Pesquisar</button>
+</div>
+
+<p-table [value]="carros">
+    <ng-template #header>
+        <tr>
+            <th>ID</th>
+            <th>CPF</th>
+            <th>Apelido</th>
+            <th>ano de Fabricação</th>
+            <th>Placa</th>
+        </tr>
+    </ng-template>
+    <ng-template #body let-carro>
+        <tr class="linha" (dblclick)="editarModal(carro)">
+            <td>{{carro.id}}</td>
+            <td>{{carro.cpf}}</td>
+            <td>{{carro.apelido}}</td>
+            <td>{{carro.anoFab}}</td>
+            <td>{{carro.placa}}</td>
+        </tr>
+    </ng-template>
+</p-table>
+<p class="registros">Registros encontrados: {{carros.length}}</p>
+@if (modal) {
+<app-carro-frm (close)="fecharModal()" [modo]="modoModal" (salvou)="carregarLista()"
+    [carro]="carroSelecionado"></app-carro-frm>
+}
+
+@if(error){
+<app-dialog-error-carro-lst (fechar)="okError()"></app-dialog-error-carro-lst>
+}

@@ -1,0 +1,56 @@
+.divP {
+    margin-left: 10px;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+
+    .divbtns {
+        align-items: center;
+        align-content: center;
+        padding: 10px;
+        border-right: 1px solid black;
+        display: flex;
+        flex-direction: column;
+        width: 350px;
+        height: 100vh;
+        box-sizing: border-box;
+
+        .logo {
+
+            width: 500px;
+            margin-top: -60px;
+            margin-bottom: 10px;
+
+        }
+
+        h2 {
+            margin-top: -70px;
+            margin-bottom: 100px;
+        }
+
+        button {
+            cursor: pointer;
+            width: 99%;
+            height: 60px;
+            font-size: 100%;
+            margin-bottom: 10px;
+            margin-right: 10px;
+            color: white;
+            background-color: black;
+            border: 1px solid;
+            border-color: darkgray;
+            border-radius: 10px;
+
+        }
+        button:hover {
+            background-color: slategray;
+        }
+
+    }
+}
+
+.imgP {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
